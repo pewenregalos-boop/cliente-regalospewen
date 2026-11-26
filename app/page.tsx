@@ -14,7 +14,7 @@ export default function Inicio() {
       <Navegacion secciones={secciones} whatsapp={tienda.whatsapp} />
       <main id="contenido" tabIndex={-1}>
         <Portada whatsapp={tienda.whatsapp} />
-        <QuienesSomos impresiones={tienda.impresiones} />
+        <QuienesSomos instagram={tienda.instagram} impresiones={tienda.impresiones} />
         <Novedades elementos={novedades} />
         <CatalogoSinCompra categorias={categorias} />
         <UbicacionHorarios calle={tienda.calle} mapa={tienda.mapa} horarios={horarios} />
