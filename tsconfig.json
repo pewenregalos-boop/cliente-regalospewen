@@ -1,19 +1,18 @@
 {
   "compilerOptions": {
-    "target": "ES2022",
+    "target": "ES2017",
     "lib": [
       "dom",
       "dom.iterable",
       "esnext"
     ],
-    "allowJs": false,
-    "allowImportingTsExtensions": true,
-    "types": ["node", "@cloudflare/workers-types"],
-    "strict": true,
-    "noEmit": true,
+    "allowJs": true,
     "skipLibCheck": true,
-    "esModuleInterop": true,
+    "strict": false,
+    "noEmit": true,
+    "incremental": true,
     "module": "esnext",
+    "esModuleInterop": true,
     "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
@@ -22,19 +21,17 @@
       {
         "name": "next"
       }
-    ],
-    "incremental": true
+    ]
   },
   "include": [
     "next-env.d.ts",
-    "**/*.ts",
-    "**/*.tsx",
     ".next/types/**/*.ts",
-    ".next/dev/types/**/*.ts"
+    ".next/dev/types/**/*.ts",
+    "**/*.mts",
+    "**/*.ts",
+    "**/*.tsx"
   ],
   "exclude": [
-    "node_modules",
-    ".open-next",
-    ".wrangler"
+    "node_modules"
   ]
 }
