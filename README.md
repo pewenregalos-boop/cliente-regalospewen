@@ -35,6 +35,12 @@ Para probar el paquete sin publicar: `pnpm run build:worker` y `pnpm run preview
 El UUID de D1 es solo para desarrollo; antes de desplegar hay que configurar la
 base y el bucket autorizados. Regenera sus tipos con `pnpm tipos:worker`.
 
+**Cloudflare Access:** protege `/admin`, `/admin/*`, `/api/admin` y `/api/admin/*`
+con una aplicación y una política restringida al personal autorizado. Configura
+`CF_ACCESS_ISSUER` (`https://<equipo>.cloudflareaccess.com`, sin barra final) y
+`CF_ACCESS_AUD` (Application Audience) en el Worker. Sin configuración o sin una
+aserción válida se rechaza el acceso. No guardes tokens de sesión en el repositorio.
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).
