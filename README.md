@@ -31,6 +31,10 @@ Una vez conectado, Cloudflare publica los pushes a `main` en `workers.dev`.
 GitHub Actions solo valida la compilación, sin credenciales de Cloudflare.
 Para probar el paquete sin publicar: `pnpm run build:worker` y `pnpm run preview`.
 
+**Recursos locales:** `DB` simula D1 y `IMAGENES` simula R2. No uses `--remote`.
+El UUID de D1 es solo para desarrollo; antes de desplegar hay que configurar la
+base y el bucket autorizados. Regenera sus tipos con `pnpm tipos:worker`.
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).

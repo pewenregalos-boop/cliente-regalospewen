@@ -5,6 +5,18 @@
   "compatibility_date": "2026-10-07",
   "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
   "workers_dev": true,
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "regalos-pewen",
+      // Identificador local: sustituir antes de cualquier despliegue autorizado.
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      "remote": false
+    }
+  ],
+  "r2_buckets": [
+    { "binding": "IMAGENES", "bucket_name": "regalos-pewen-imagenes", "remote": false }
+  ],
   "send_email": [
     { "name": "CORREO", "destination_address": "pewenregalos@gmail.com" }
   ],

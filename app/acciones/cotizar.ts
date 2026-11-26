@@ -1,5 +1,5 @@
 "use server";
-import { getCloudflareContext } from "@opennextjs/cloudflare";
+import { bindings } from "../../shared/cloudflare";
 import { tienda } from "../../data/tienda";
 
 export async function enviarCotizacion(datos: FormData): Promise<{ ok: boolean; texto: string }> {
@@ -15,7 +15,7 @@ export async function enviarCotizacion(datos: FormData): Promise<{ ok: boolean; 
     return { ok: false, texto: "Revisa tu nombre, ingresa un correo o teléfono válido y cuéntanos qué necesitas." };
   }
   try {
-    const { env } = await getCloudflareContext({ async: true });
+    const env = await bindings();
     if (!env.CORREO?.send || !env.CORREO_REMITENTE) throw new Error("correo_no_configurado");
     await env.CORREO.send({
       from: { email: env.CORREO_REMITENTE, name: tienda.nombre }, to: tienda.correo,
