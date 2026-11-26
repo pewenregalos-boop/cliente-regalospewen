@@ -52,6 +52,14 @@ test("catálogo público: búsqueda por categoría, resultados y ficha por ID", 
     await page.getByText(/No encontramos productos/).waitFor();
     assert.equal((await page.request.get(`${base}/catalogo/busqueda/detalle/${bajas[2].split("/")[1]}`)).status(), 404);
     assert.equal((await page.request.get(`${base}/catalogo/busqueda/detalle/no-valido`)).status(), 404);
+
+    await page.setViewportSize({ width: 1440, height: 900 });
+    for (const ruta of ["/catalogo", `/catalogo/${categoria.slug}`, "/catalogo/busqueda", `/catalogo/busqueda/detalle/${bajas[0].split("/")[1]}`]) {
+      assert.equal((await page.goto(base + ruta))?.status(), 200);
+      const menu = page.getByRole("navigation", { name: "Secciones" });
+      await menu.waitFor();
+      assert.equal(await menu.locator('[aria-current="location"]').getAttribute("href"), "/catalogo");
+    }
   } finally {
     try {
       for (const ruta of bajas) await api(ruta, "DELETE", undefined, 204);
