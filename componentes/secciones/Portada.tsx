@@ -3,7 +3,7 @@ import EnlaceExterno from "../base/EnlaceExterno";
 import Icono from "../base/Icono";
 import TituloSeccion from "../base/TituloSeccion";
 
-export default function Portada({ whatsapp }: { whatsapp: string }) {
+export default function Portada({ whatsapp, noticia, producto }: { whatsapp: string; noticia?: string; producto?: string }) {
   return (
     <section id="portada" className="hero">
       <div className="wrap hero-grid">
@@ -15,6 +15,10 @@ export default function Portada({ whatsapp }: { whatsapp: string }) {
             <a className="btn principal" href="#catalogo"><Icono nombre="regalo" />Ver catálogo</a>
             <EnlaceExterno className="btn secundario" href={whatsapp}><Icono nombre="chat" />Escríbenos por WhatsApp</EnlaceExterno>
           </div>
+          {(noticia || producto) && <div className="contactos">
+            {noticia && <a href="#novedades">Última noticia: {noticia}</a>}
+            {producto && <a href="#catalogo">En el catálogo: {producto}</a>}
+          </div>}
         </div>
         <figure className="lamina">
           <div className="sello"><img src="/sello.webp" width="512" height="512" fetchPriority="high" alt="Logo de Regalos Pewen: dos araucarias negras sobre un círculo rosado" /></div>

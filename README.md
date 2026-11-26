@@ -1,9 +1,10 @@
 # Regalos Pewen
 
 Sitio de una microempresa familiar en Tomé. Abre en Portada y muestra una sección a la vez, con un índice lateral en escritorio y un menú superior en móvil. Los enlaces directos como `/#catalogo` abren la sección correspondiente.
-No incluye cuentas, carrito, base de datos ni panel de administración.
-Los contactos, horarios, categorías y publicaciones se editan en [data/tienda.ts](./data/tienda.ts).
-Las dos novedades son ejemplos editoriales; si se vacía la lista se muestra un aviso.
+Inicio lee de D1 las categorías, productos publicados o agotados y noticias publicadas
+que se gestionan en `/admin`. Al abrir la portada se destaca la última noticia y el
+producto más reciente; `/#novedades` y `/#catalogo` muestran las listas. Los borradores
+no se muestran. Los contactos y horarios se editan en [data/tienda.ts](./data/tienda.ts).
 El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG son reemplazables por fotografías.
 
 ### Organización de la página
@@ -11,7 +12,7 @@ El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG 
 - El código fuente usa TypeScript estricto: `.tsx` para componentes con JSX y `.ts` para datos, acciones y configuración. Ejecuta `pnpm typecheck` para comprobar los tipos.
 - [app/page.tsx](./app/page.tsx) compone la navegación, las seis secciones y el pie. Cada sección es hija directa de `main`: el menú y el CSS usan su `id` para abrirla mediante enlaces como `/#catalogo`.
 - [componentes/base](./componentes/base) reúne las piezas compartidas: `MarcoSeccion` organiza el ancho y la franja de fondo; `TituloSeccion` presenta el rótulo y el encabezado.
-- [componentes/secciones](./componentes/secciones) adapta el patrón de la bóveda de `plantilla-web` a la identidad de Pewen, sin depender del otro repositorio. Catálogo y novedades tienen sus propias tarjetas; para agregar una categoría o publicación basta editar [los datos de la tienda](./data/tienda.ts).
+- [componentes/secciones](./componentes/secciones) adapta el patrón de la bóveda de `plantilla-web` a la identidad de Pewen, sin depender del otro repositorio. Catálogo y novedades tienen sus propias tarjetas.
 - Solo la navegación y el formulario necesitan estado en el navegador. La validación y el envío de correo permanecen en [la acción de servidor](./app/acciones/cotizar.ts).
 
 **Desarrollo:** con Node.js 24 y pnpm 9.15.9, ejecuta `pnpm install --frozen-lockfile`
