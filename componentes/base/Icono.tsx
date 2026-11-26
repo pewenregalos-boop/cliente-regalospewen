@@ -6,6 +6,6 @@ const trazos = {
   enviar: "m3 10 18-7-6 18-4-7-8-4Z M11 14 21 3",
   correo: "M3 5h18v14H3z M3 6l9 7 9-7",
 };
-export default function Icono({ nombre }) {
+export default function Icono({ nombre }: { nombre: keyof typeof trazos }) {
   return <svg className="icono" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" focusable="false"><path d={trazos[nombre]} /></svg>;
 }

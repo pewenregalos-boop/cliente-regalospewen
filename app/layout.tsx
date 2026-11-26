@@ -1,8 +1,10 @@
 import "./estilo.css";
+import type { Metadata } from "next";
+import type { ReactNode } from "react";
 import { headers } from "next/headers";
 import { tienda } from "../data/tienda";
 
-export async function generateMetadata() {
+export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
   const base = process.env.NEXT_PUBLIC_SITE_URL || `${host?.startsWith("localhost") ? "http" : "https"}://${host}`;
   const title = "Regalos Pewen | Regalos personalizados en Tomé";
@@ -14,7 +16,7 @@ export async function generateMetadata() {
   };
 }
 
-export default function Layout({ children }) {
+export default function Layout({ children }: { children: ReactNode }) {
   return (
     <html lang="es-CL">
       <body>

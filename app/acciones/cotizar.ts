@@ -1,9 +1,12 @@
 "use server";
 import { getCloudflareContext } from "@opennextjs/cloudflare";
-import { tienda } from "../data/tienda";
+import { tienda } from "../../data/tienda";
 
-export async function enviarCotizacion(datos) {
-  const campo = key => typeof datos.get(key) === "string" ? datos.get(key).trim() : "";
+export async function enviarCotizacion(datos: FormData): Promise<{ ok: boolean; texto: string }> {
+  const campo = (key: string) => {
+    const valor = datos.get(key);
+    return typeof valor === "string" ? valor.trim() : "";
+  };
   const nombre = campo("nombre"), contacto = campo("contacto"), mensaje = campo("mensaje");
   const esCorreo = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contacto);
   const esTelefono = /^\+?[\d ()-]+$/.test(contacto) && /^\d{8,15}$/.test(contacto.replace(/\D/g, ""));

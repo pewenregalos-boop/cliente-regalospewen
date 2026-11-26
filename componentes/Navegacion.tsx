@@ -1,12 +1,13 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
-import { secciones, tienda } from "../data/tienda";
-import Icono from "./Icono";
+import EnlaceExterno from "./base/EnlaceExterno";
+import Icono from "./base/Icono";
+import type { Seccion } from "../data/tienda";
 
-export default function Nav() {
+export default function Navegacion({ secciones, whatsapp }: { secciones: Seccion[]; whatsapp: string }) {
   const [activo, setActivo] = useState("portada");
   const [abierto, setAbierto] = useState(false);
-  const boton = useRef(null);
+  const boton = useRef<HTMLButtonElement>(null);
   useEffect(() => {
     function actualizar() {
       const id = window.location.hash.slice(1);
@@ -16,12 +17,12 @@ export default function Nav() {
     actualizar();
     window.addEventListener("hashchange", actualizar);
     return () => window.removeEventListener("hashchange", actualizar);
-  }, []);
+  }, [secciones]);
   return <><a className="saltar" href="#contenido" onClick={e => {
     e.preventDefault();
-    document.getElementById("contenido").focus();
+    document.getElementById("contenido")?.focus();
   }}>Saltar al contenido</a>
-  <header onKeyDown={e => { if (abierto && e.key === "Escape") { setAbierto(false); boton.current.focus(); } }}
+  <header onKeyDown={e => { if (abierto && e.key === "Escape") { setAbierto(false); boton.current?.focus(); } }}
     onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setAbierto(false); }}>
     <div className="nav-wrap">
       <a className="brand" href="#portada" onClick={() => setAbierto(false)}><img src="/marca.webp" srcSet="/marca.webp 96w, /sello.webp 512w" sizes="(width > 960px) clamp(108px, 10vw, 136px), 42px" width="42" height="42" alt="" /><span>Regalos <em>Pewen</em></span></a>
@@ -30,7 +31,7 @@ export default function Nav() {
       </button>
       <nav id="menu" aria-label="Secciones" className={abierto ? "open" : ""}>{secciones.map(([id, texto]) =>
         <a key={id} href={`#${id}`} aria-current={activo === id ? "location" : undefined} onClick={() => setAbierto(false)}>{texto}</a>)}</nav>
-      <a className="nav-wa" href={tienda.whatsapp} rel="noopener" target="_blank" aria-label="WhatsApp"><Icono nombre="chat" /><span>WhatsApp</span></a>
+      <EnlaceExterno className="nav-wa" href={whatsapp} aria-label="WhatsApp"><Icono nombre="chat" /><span>WhatsApp</span></EnlaceExterno>
     </div>
   </header></>;
 }
