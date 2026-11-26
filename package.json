@@ -5,6 +5,7 @@
   "packageManager": "pnpm@9.15.9",
   "scripts": {
     "dev": "next dev --webpack --hostname 127.0.0.1",
+    "lint": "eslint --flag unstable_native_nodejs_ts_config .",
     "test:auth": "node --test tests/auth.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "tipos:worker": "wrangler types types/bindings.d.ts --include-runtime=false",
@@ -27,6 +28,8 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "eslint": "^10.0.0",
+    "eslint-config-next": "16.4.6",
     "playwright-core": "^1.65.1",
     "typescript": "^5.9",
     "wrangler": "4.152.0"

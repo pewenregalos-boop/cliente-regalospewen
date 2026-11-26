@@ -1,16 +1,16 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef } from "react";
 import type { Foto } from "./modelo";
 
 function Vista({ foto }: { foto: Foto }) {
-  const [url, setUrl] = useState("");
+  const imagen = useRef<HTMLImageElement>(null);
   useEffect(() => {
-    if (!foto.archivo) return;
+    const elemento = imagen.current;
+    if (!foto.archivo || !elemento) return;
     const temporal = URL.createObjectURL(foto.archivo);
-    setUrl(temporal);
+    elemento.src = temporal;
     return () => URL.revokeObjectURL(temporal);
   }, [foto.archivo]);
-  const src = foto.clave ? `/api/imagenes/${foto.clave}` : url;
-  return src ? <img src={src} width="96" height="96" alt={foto.alt} /> : null;
+  return <img ref={imagen} src={foto.clave ? `/api/imagenes/${foto.clave}` : undefined} width="96" height="96" alt={foto.alt} />;
 }
 
 export default function EditorFotos({ fotos, unica, cambiar }: { fotos: Foto[]; unica: boolean; cambiar: (v: Foto[]) => void }) {

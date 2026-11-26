@@ -26,11 +26,44 @@ El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG 
 - [componentes/secciones](./componentes/secciones) adapta el patrón de la bóveda de `plantilla-web` a la identidad de Pewen, sin depender del otro repositorio. Catálogo y novedades tienen sus propias tarjetas.
 - Solo la navegación y el formulario necesitan estado en el navegador. La validación y el envío de correo permanecen en [la acción de servidor](./app/acciones/cotizar.ts).
 
-**Desarrollo:** con Node.js 24 y pnpm 9.15.9, ejecuta `pnpm install --frozen-lockfile`
-y `pnpm dev`. Abre <http://localhost:3000>.
+### Desarrollo y verificación
 
-**Despliegue:** conecta este repositorio en Cloudflare Workers Builds al Worker
-`cliente-regalospewen` con estos ajustes:
+Con Node.js 24 y pnpm 9.15.9:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm exec wrangler d1 migrations apply DB --local
+pnpm dev
+```
+
+Abre <http://127.0.0.1:3000/>. Para validar antes de publicar:
+
+```sh
+pnpm lint
+pnpm typecheck
+pnpm test:auth
+pnpm run build:worker
+pnpm run preview --local
+```
+
+El preview sirve el Worker empaquetado. En la URL que imprime Wrangler, comprueba
+Inicio y Catálogo, y que `/admin` y `/api/admin/productos` denieguen el acceso
+sin token. El preview no activa la excepción de `pnpm dev`.
+GitHub Actions ejecuta lint, tipos, pruebas de autenticación y build; no despliega.
+
+### Despliegue (solo con autorización)
+
+Antes de habilitar la publicación automática:
+
+1. Confirma los recursos de producción. En [wrangler.jsonc](./wrangler.jsonc),
+   sustituye el UUID local de `DB` por el de la base autorizada y verifica el
+   nombre del bucket `IMAGENES` y la referencia al propio Worker.
+2. Configura Cloudflare Access y el correo como se indica abajo. No actives la
+   excepción de desarrollo en producción.
+3. Con autorización, revisa las migraciones pendientes y aplícalas a la base
+   de producción con `pnpm exec wrangler d1 migrations apply DB --remote`.
+   Los datos y las imágenes de desarrollo no se copian al desplegar.
+4. Conecta Cloudflare Workers Builds al Worker `cliente-regalospewen` con estos ajustes:
 
 | Ajuste | Valor |
 | --- | --- |
@@ -39,9 +72,11 @@ y `pnpm dev`. Abre <http://localhost:3000>.
 | Comando de compilación | `pnpm run build:worker` |
 | Comando de despliegue | `pnpm run deploy` |
 
-Una vez conectado, Cloudflare publica los pushes a `main` en `workers.dev`.
-GitHub Actions solo valida la compilación, sin credenciales de Cloudflare.
-Para probar el paquete sin publicar: `pnpm run build:worker` y `pnpm run preview`.
+Una vez conectado, un push a `main` puede desplegar automáticamente. Después de
+un despliegue autorizado, comprueba el catálogo y el acceso al panel con una
+cuenta autorizada y otra sin acceso. Si usas un dominio propio, protege el
+dominio con Access y desactiva `workers.dev` y las URL de preview para no dejar
+entradas públicas alternativas.
 
 **Recursos locales:** `DB` simula D1 y `IMAGENES` simula R2. No uses `--remote`.
 El UUID de D1 es solo para desarrollo; antes de desplegar hay que configurar la
@@ -52,6 +87,14 @@ con una aplicación y una política restringida al personal autorizado. Configur
 `CF_ACCESS_ISSUER` (`https://<equipo>.cloudflareaccess.com`, sin barra final) y
 `CF_ACCESS_AUD` (Application Audience) en el Worker. Sin configuración o sin una
 aserción válida se rechaza el acceso. No guardes tokens de sesión en el repositorio.
+
+| Variable | Dónde se configura | Uso |
+| --- | --- | --- |
+| `CF_ACCESS_ISSUER` | Worker | Emisor de los tokens de Cloudflare Access. |
+| `CF_ACCESS_AUD` | Worker | Identificador de audiencia de la aplicación de Access. |
+| `CORREO_REMITENTE` | Secreto del Worker | Dirección autorizada para enviar las cotizaciones. |
+| `NEXT_PUBLIC_SITE_URL` | Entorno de compilación (opcional) | URL canónica completa para los metadatos. |
+| `DEV_AUTH_BYPASS` | `.dev.vars` local, no versionado | Excepción de `pnpm dev` en loopback; apagada por defecto. |
 
 Para pruebas administrativas con `pnpm dev` (solo loopback), copia
 `.dev.vars.example` a `.dev.vars` y cambia el indicador local a `"true"` solo
