@@ -41,6 +41,11 @@ con una aplicación y una política restringida al personal autorizado. Configur
 `CF_ACCESS_AUD` (Application Audience) en el Worker. Sin configuración o sin una
 aserción válida se rechaza el acceso. No guardes tokens de sesión en el repositorio.
 
+Para pruebas administrativas con `pnpm dev` (solo loopback), copia
+`.dev.vars.example` a `.dev.vars` y cambia el indicador local a `"true"` solo
+mientras lo necesites. Con el valor por defecto no hay excepción. El build de
+producción, también en preview, siempre exige Access. Pruebas: `pnpm test:auth`.
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).

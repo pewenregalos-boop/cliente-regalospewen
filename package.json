@@ -4,7 +4,8 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "dev": "next dev",
+    "dev": "next dev --hostname 127.0.0.1",
+    "test:auth": "node --test tests/auth.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
     "tipos:worker": "wrangler types types/bindings.d.ts --include-runtime=false",
     "build": "next build",
