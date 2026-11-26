@@ -10,7 +10,7 @@ export default function CatalogoSinCompra({ categorias }: { categorias: Categori
   return (
     <MarcoSeccion id="catalogo">
       <TituloSeccion icono={Gift} rotulo="Hecho a pedido">Catálogo</TituloSeccion>
-      <p className="nota">{categorias.length ? "Toca la imagen de una categoría para ver sus productos." : "Pronto compartiremos los productos del taller."}</p>
+      <p className="nota">{categorias.length ? "Elige una categoría para ver sus productos." : "Pronto compartiremos los productos del taller."}</p>
       <p className="nota"><Link href="/catalogo/busqueda">Buscar productos en el catálogo</Link></p>
       <div className="categorias">
         {categorias.map(categoria => <TarjetaCategoria key={categoria.id} categoria={categoria} />)}
