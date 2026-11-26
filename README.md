@@ -3,7 +3,8 @@
 Sitio de una microempresa familiar en Tomé. Abre en Portada y muestra una sección a la vez, con un índice lateral en escritorio y un menú superior en móvil. Los enlaces directos como `/#catalogo` abren la sección correspondiente.
 Inicio lee de D1 las categorías, productos publicados o agotados y noticias publicadas
 que se gestionan en `/admin`. Al abrir la portada se destaca la última noticia y el
-producto más reciente; `/#novedades` y `/#catalogo` muestran las listas. Los borradores
+producto más reciente. En `/#catalogo`, cada imagen de categoría abre su catálogo;
+los productos se muestran dentro de la categoría, no en la tarjeta de Inicio. Los borradores
 no se muestran. Los contactos y horarios se editan en [data/tienda.ts](./data/tienda.ts).
 
 **Catálogo público:** `/catalogo` lista las categorías; `/catalogo/[categoria]`
