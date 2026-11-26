@@ -1,6 +1,11 @@
 import { bindings } from "../../shared/cloudflare";
 import type { Imagen } from "./schema";
 
+export async function listar() {
+  const { DB } = await bindings();
+  return (await DB.prepare("SELECT id, clave, mime, alt FROM imagen ORDER BY id").all<Imagen>()).results;
+}
+
 export async function insertar(clave: string, mime: string, alt: string) {
   const { DB } = await bindings();
   const imagen = await DB.prepare("INSERT INTO imagen (clave, mime, alt) VALUES (?, ?, ?) RETURNING id, clave, mime, alt")

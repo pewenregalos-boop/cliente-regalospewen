@@ -1,5 +1,10 @@
-import { subirImagen } from "../../../../modules/imagenes/service";
+import { listarImagenes, subirImagen } from "../../../../modules/imagenes/service";
 import { ErrorAplicacion, respuestaError } from "../../../../shared/errors";
+
+export async function GET() {
+  try { return Response.json(await listarImagenes(), { headers: { "Cache-Control": "no-store" } }); }
+  catch (error) { return respuestaError(error); }
+}
 
 export async function POST(request: Request) {
   try {

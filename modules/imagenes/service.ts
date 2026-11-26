@@ -2,6 +2,7 @@ import { ErrorAplicacion } from "../../shared/errors";
 import { claveImagen, validarSubida } from "./schema";
 import { buscar, insertar, quitarSinUsos } from "./repository";
 import { borrarObjeto, guardarObjeto, obtenerObjeto } from "./storage";
+export { listar as listarImagenes } from "./repository";
 
 function validarClave(clave: string) {
   if (!claveImagen.safeParse(clave).success) throw new ErrorAplicacion(404, "Imagen no encontrada.");

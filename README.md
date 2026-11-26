@@ -70,6 +70,16 @@ activa, ejecuta `node --test tests/categorias.local.test.ts`, después
 `node --test tests/productos.local.test.ts` y `node --test tests/noticias.local.test.ts`.
 Desactiva la excepción y ejecuta `node --test tests/admin-denegado.local.test.ts`.
 
+**Panel del taller:** abre `/admin`, elige Categorías, Productos o Noticias y pulsa
+«Crear» o «Editar». Para crear un producto necesitas una categoría. Las fotos
+se suben al guardar, no al seleccionarlas; la primera de la lista es la portada.
+Puedes describirlas, cambiarlas de orden o quitarlas antes de guardar. Se pide
+confirmación antes de borrar un registro. Las noticias separan resumen y texto
+completo en Markdown. En local, activa la excepción únicamente durante la revisión.
+Para repetir el recorrido móvil con el servidor local en el puerto 3000 y Edge
+instalado: `node --test tests/panel.local.test.ts` (puedes elegir otro canal de
+Chromium instalado mediante `NAVEGADOR_PRUEBAS`).
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).
