@@ -46,6 +46,15 @@ Para pruebas administrativas con `pnpm dev` (solo loopback), copia
 mientras lo necesites. Con el valor por defecto no hay excepción. El build de
 producción, también en preview, siempre exige Access. Pruebas: `pnpm test:auth`.
 
+**Imágenes:** `POST /api/admin/imagenes` recibe `multipart/form-data` (`archivo`
+y `alt` opcional). Admite JPG, PNG y WebP hasta 3 MiB; extensión, MIME y firma
+deben coincidir. Devuelve `201` con la clave y la URL en `Location`. La lectura
+es pública en `GET /api/imagenes/[clave]`; `DELETE /api/admin/imagenes/[clave]`
+requiere autorización y devuelve `409` si la imagen sigue en uso.
+Para repetir las pruebas, aplica `pnpm exec wrangler d1 migrations apply DB --local`,
+activa la excepción local, inicia `pnpm dev` en el puerto 3000 y ejecuta
+`node --test tests/imagenes.local.test.ts`. Al terminar, desactiva la excepción.
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).
