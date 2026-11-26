@@ -5,6 +5,14 @@ Inicio lee de D1 las categorías, productos publicados o agotados y noticias pub
 que se gestionan en `/admin`. Al abrir la portada se destaca la última noticia y el
 producto más reciente; `/#novedades` y `/#catalogo` muestran las listas. Los borradores
 no se muestran. Los contactos y horarios se editan en [data/tienda.ts](./data/tienda.ts).
+
+**Catálogo público:** `/catalogo` lista las categorías; `/catalogo/[categoria]`
+permite buscar dentro de una categoría. `/catalogo/busqueda?q=taza` busca en todo
+el catálogo y `/catalogo/busqueda/detalle/[id]` abre la ficha del producto con su
+galería. Solo se muestran productos publicados o agotados. Si una categoría
+tiene el slug reservado `busqueda`, se abre en `/catalogo/busqueda?categoria=busqueda`.
+Para probar el recorrido en navegador con el servidor y la excepción local activos:
+`node --test tests/catalogo.local.test.ts`.
 El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG son reemplazables por fotografías.
 
 ### Organización de la página

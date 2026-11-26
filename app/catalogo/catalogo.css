@@ -1,0 +1,12 @@
+.catalogo-publico { display:block; margin-inline:auto; padding-block:2rem 4rem; overflow-wrap:anywhere }
+.catalogo-publico h1 { font-size:clamp(2.4rem,7vw,4.6rem); letter-spacing:-.045em }
+.catalogo-publico .buscar-productos { margin-block:1.5rem }
+.buscar-productos > div { display:flex; flex-wrap:wrap; align-items:center; gap:.75rem }
+.buscar-productos input { flex:1 1 14rem; min-width:0 }
+.catalogo-lista { list-style:none; padding:0; margin-block:1.5rem }
+.catalogo-lista h2 { font-size:1.65rem; margin:.5rem 0 }
+.catalogo-lista img { aspect-ratio:12/5; object-fit:cover }
+.catalogo-enlaces { margin-top:0 }
+.catalogo-descripcion { white-space:pre-wrap; margin-block:1rem }
+.catalogo-galeria { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr)); gap:1rem; margin-block:1.5rem }
+.catalogo-galeria img { display:block; width:100%; height:auto; border-radius:12px; background:var(--color-superficie) }
