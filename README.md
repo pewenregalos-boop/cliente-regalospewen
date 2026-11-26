@@ -55,6 +55,21 @@ Para repetir las pruebas, aplica `pnpm exec wrangler d1 migrations apply DB --lo
 activa la excepción local, inicia `pnpm dev` en el puerto 3000 y ejecuta
 `node --test tests/imagenes.local.test.ts`. Al terminar, desactiva la excepción.
 
+**API administrativa:** `/api/admin/categorias`, `/api/admin/productos` y
+`/api/admin/noticias` admiten `GET` (listar) y `POST` (crear). En `/<id>` se
+puede leer (`GET`), reemplazar (`PUT`, cuerpo completo) o borrar (`DELETE`).
+El slug sale del título; las colisiones usan `-2`, `-3`, etc. Una categoría
+puede llevar `imagen_id`. Productos y noticias aceptan `imagenes`, un arreglo
+ordenado de IDs; el primero es la portada. Solo se eliminan de D1 y R2 las
+imágenes desvinculadas que ya no tengan ninguna referencia.
+
+En noticias, `descripcion` es el resumen y `contenido` es el texto Markdown
+completo; se conserva literalmente, sin generar ni habilitar HTML. Aplica
+las migraciones locales antes de usar la API. Con el servidor local y la excepción
+activa, ejecuta `node --test tests/categorias.local.test.ts`, después
+`node --test tests/productos.local.test.ts` y `node --test tests/noticias.local.test.ts`.
+Desactiva la excepción y ejecuta `node --test tests/admin-denegado.local.test.ts`.
+
 **Correo de cotizaciones (requisito de producción).** Habilita el envío de correo en
 la cuenta Cloudflare y verifica `pewenregalos@gmail.com` como destino autorizado
 antes de desplegar el binding `CORREO` declarado en [wrangler.jsonc](./wrangler.jsonc).

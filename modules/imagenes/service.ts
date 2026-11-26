@@ -35,3 +35,9 @@ export async function borrarImagen(clave: string) {
   // Idempotente: permite reintentar si R2 no respondió después del borrado en D1.
   await borrarObjeto(clave);
 }
+
+export async function limpiarDesvinculadas(claves: string[]) {
+  for (const clave of new Set(claves)) {
+    if (await quitarSinUsos(clave)) await borrarObjeto(clave);
+  }
+}

@@ -6,6 +6,6 @@ export class ErrorAplicacion extends Error {
 
 export function respuestaError(error: unknown) {
   if (error instanceof ErrorAplicacion) return Response.json({ error: error.message }, { status: error.estado });
-  console.error("imagenes: operación fallida", error);
-  return Response.json({ error: "No se pudo completar la operación de imágenes." }, { status: 500 });
+  console.error("Operación fallida", error);
+  return Response.json({ error: "No se pudo completar la operación." }, { status: 500 });
 }

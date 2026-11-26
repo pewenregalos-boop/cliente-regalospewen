@@ -1,0 +1,1 @@
+ALTER TABLE noticia ADD COLUMN contenido TEXT NOT NULL DEFAULT '';
