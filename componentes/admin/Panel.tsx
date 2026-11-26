@@ -2,6 +2,7 @@
 import { useEffect, useRef, useState } from "react";
 import { cargar, editar, formulario, nombres, pedir, singular, type Datos, type Edicion, type Registro, type Tipo } from "./modelo";
 import FormularioRegistro from "./FormularioRegistro";
+import MenuPanel from "./MenuPanel";
 
 function mensaje(e: unknown) { return e instanceof Error ? e.message : "No se pudo completar la operación."; }
 export default function Panel() {
@@ -36,9 +37,8 @@ export default function Panel() {
     setDatos(await cargar());
   }
   return <div>
-    <div className="grupo" aria-label="Secciones de administración">{(Object.keys(nombres) as Tipo[]).map(t =>
-      <button key={t} disabled={ocupado || !!edicion || !!baja} className={`btn ${t === tipo ? "principal" : "secundario"}`} aria-pressed={tipo === t}
-        onClick={() => { setTipo(t); setEstado(""); setError(""); }}>{nombres[t]}</button>)}</div>
+    <MenuPanel actual={tipo} bloqueado={ocupado || !!edicion || !!baja}
+      cambiar={seccion => { setTipo(seccion); setEstado(""); setError(""); }} />
     <h2>{edicion ? `${edicion.id ? "Editar" : "Crear"} ${singular[tipo]}` : nombres[tipo]}</h2>
     <p role="status">{estado || (!datos && !error ? "Cargando…" : "")}</p>
     {error && <p role="alert" ref={aviso} tabIndex={-1}>{error}</p>}

@@ -12,6 +12,8 @@ permite buscar dentro de una categoría. `/catalogo/busqueda?q=taza` busca en to
 el catálogo y `/catalogo/busqueda/detalle/[id]` abre la ficha del producto con su
 galería. Solo se muestran productos publicados o agotados. Si una categoría
 tiene el slug reservado `busqueda`, se abre en `/catalogo/busqueda?categoria=busqueda`.
+Las vistas del catálogo conservan el menú público de Inicio: lateral en escritorio
+y plegable en móvil. El panel `/admin` usa su propio menú de secciones.
 Para probar el recorrido en navegador con el servidor y la excepción local activos:
 `node --test tests/catalogo.local.test.ts`.
 El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG son reemplazables por fotografías.
