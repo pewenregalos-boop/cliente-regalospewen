@@ -18,12 +18,12 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-CL">
-      <body>
+    <html lang="es-CL" className="scroll-pt-header escritorio:scroll-pt-0">
+      <body className="flex-col bg-marca-fondo font-sans leading-[1.65] text-marca-texto [color-scheme:light] escritorio:flex escritorio:min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "GiftShop", name: tienda.nombre, telephone: tienda.telefono, email: tienda.correo,
           address: { "@type": "PostalAddress", streetAddress: tienda.calle, addressLocality: "Tomé", addressRegion: "Biobío", postalCode: "4160000", addressCountry: "CL" },
-          hasMap: tienda.mapa, sameAs: [tienda.instagram], openingHours: ["Mo-Fr 08:00-23:00", "Su 10:00-21:00"],
+          hasMap: tienda.mapa, sameAs: [tienda.instagram], openingHours: ["Mo-Fr 08:00-23:00", "Sa-Su 10:00-21:00"],
         }) }} />
         {children}
       </body>

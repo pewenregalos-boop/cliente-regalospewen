@@ -4,7 +4,7 @@
   "private": true,
   "packageManager": "pnpm@9.15.9",
   "scripts": {
-    "dev": "next dev --webpack --hostname 127.0.0.1",
+    "dev": "wrangler d1 migrations apply DB --local && next dev --webpack --hostname 127.0.0.1",
     "lint": "eslint --flag unstable_native_nodejs_ts_config .",
     "test:auth": "node --test tests/auth.test.ts",
     "typecheck": "next typegen && tsc --noEmit",
@@ -12,7 +12,7 @@
     "build": "next build",
     "build:worker": "opennextjs-cloudflare build",
     "preview": "opennextjs-cloudflare preview",
-    "deploy": "opennextjs-cloudflare deploy"
+    "deploy": "wrangler d1 migrations apply DB --remote && opennextjs-cloudflare deploy"
   },
   "dependencies": {
     "jose": "6.2.18",
@@ -28,9 +28,12 @@
     "@types/node": "^24",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "autoprefixer": "^10",
     "eslint": "^10.0.0",
     "eslint-config-next": "16.4.6",
     "playwright-core": "^1.65.1",
+    "postcss": "^8",
+    "tailwindcss": "^3.4.1",
     "typescript": "^5.9",
     "wrangler": "4.152.0"
   }

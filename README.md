@@ -26,15 +26,31 @@ El logo, favicon y sello WebP vienen del kit del negocio. Las ilustraciones SVG 
 - [componentes/secciones](./componentes/secciones) adapta el patrón de la bóveda de `plantilla-web` a la identidad de Pewen, sin depender del otro repositorio. Catálogo y novedades tienen sus propias tarjetas.
 - Solo la navegación y el formulario necesitan estado en el navegador. La validación y el envío de correo permanecen en [la acción de servidor](./app/acciones/cotizar.ts).
 
+### Estilos y carruseles
+
+Los estilos usan Tailwind 3. Colores, medidas, tipografías y animaciones se definen en
+[tailwind.config.ts](./tailwind.config.ts); las clases compartidas están en
+[componentes/base/estilos.ts](./componentes/base/estilos.ts). `app/estilo.css` solo contiene
+las directivas de Tailwind.
+
+[Carrusel](./componentes/base/Carrusel/Carrusel.tsx) se pausa con el mouse encima o el foco
+de teclado y no avanza si se pide movimiento reducido. En portada usa puntos y avanza cada
+5 segundos. En «Quiénes somos» usa `variante="tiempo"`: tarjetas con la imagen difuminada,
+flechas dentro y una barra segmentada que marca los 8 segundos de cada párrafo (duración en
+`animation.llenar` de la configuración). Las fotos de portada y esas tarjetas están en `fotosPortada` y `relatos` de
+[data/tienda.ts](./data/tienda.ts); por ahora usan `public/ejemplo-foto.svg`.
+
 ### Desarrollo y verificación
 
 Con Node.js 24 y pnpm 9.15.9:
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm exec wrangler d1 migrations apply DB --local
 pnpm dev
 ```
+
+`pnpm dev` aplica primero las migraciones pendientes a la base local y después
+inicia el sitio. Si hay una migración nueva, Wrangler pide confirmarla.
 
 Abre <http://127.0.0.1:3000/>. Para validar antes de publicar:
 
@@ -56,13 +72,13 @@ GitHub Actions ejecuta lint, tipos, pruebas de autenticación y build; no despli
 Antes de habilitar la publicación automática:
 
 1. Confirma los recursos de producción. En [wrangler.jsonc](./wrangler.jsonc),
-   sustituye el UUID local de `DB` por el de la base autorizada y verifica el
-   nombre del bucket `IMAGENES` y la referencia al propio Worker.
+   comprueba que `database_id` sea el de la base autorizada y verifica que exista
+   el bucket `IMAGENES` y la referencia al propio Worker.
 2. Configura Cloudflare Access y el correo como se indica abajo. No actives la
    excepción de desarrollo en producción.
-3. Con autorización, revisa las migraciones pendientes y aplícalas a la base
-   de producción con `pnpm exec wrangler d1 migrations apply DB --remote`.
-   Los datos y las imágenes de desarrollo no se copian al desplegar.
+3. Con autorización, revisa las migraciones pendientes: `pnpm run deploy` las
+   aplica a la base de producción antes de publicar, también si lo ejecutas en tu
+   equipo. Los datos y las imágenes de desarrollo no se copian al desplegar.
 4. Conecta Cloudflare Workers Builds al Worker `cliente-regalospewen` con estos ajustes:
 
 | Ajuste | Valor |
@@ -71,6 +87,11 @@ Antes de habilitar la publicación automática:
 | Directorio raíz | `/` |
 | Comando de compilación | `pnpm run build:worker` |
 | Comando de despliegue | `pnpm run deploy` |
+| Compilaciones de otras ramas | Desactivadas |
+
+El token que usa Workers Builds necesita el permiso `D1: Edit` para aplicar las
+migraciones. Las versiones subidas desde otras ramas usan los recursos de
+producción, por eso se dejan desactivadas.
 
 Una vez conectado, un push a `main` puede desplegar automáticamente. Después de
 un despliegue autorizado, comprueba el catálogo y el acceso al panel con una
@@ -78,9 +99,10 @@ cuenta autorizada y otra sin acceso. Si usas un dominio propio, protege el
 dominio con Access y desactiva `workers.dev` y las URL de preview para no dejar
 entradas públicas alternativas.
 
-**Recursos locales:** `DB` simula D1 y `IMAGENES` simula R2. No uses `--remote`.
-El UUID de D1 es solo para desarrollo; antes de desplegar hay que configurar la
-base y el bucket autorizados. Regenera sus tipos con `pnpm tipos:worker`.
+**Recursos locales:** `DB` simula D1 y `IMAGENES` simula R2; los datos quedan en
+`.wrangler/`. No uses `--remote` para desarrollar. El código solo usa los nombres
+`DB` e `IMAGENES`: al publicarlo, Cloudflare conecta los recursos de producción.
+Regenera sus tipos con `pnpm tipos:worker`.
 
 **Cloudflare Access:** protege `/admin`, `/admin/*`, `/api/admin` y `/api/admin/*`
 con una aplicación y una política restringida al personal autorizado. Configura
@@ -142,4 +164,4 @@ Configura `CORREO_REMITENTE` como secreto del Worker (`pnpm exec wrangler secret
 su valor debe ser una dirección de un dominio propio autorizado para enviar, no el Gmail de destino.
 El formulario valida en servidor, descarta el campo trampa y solo confirma cuando
 el proveedor acepta el correo. No persiste consultas ni registra su contenido.
-Tras configurar el remitente, comprueba la recepción enviando una cotización de prueba.
+Tras configurar el remitente, comprueba la recepción enviando una cotización de prueba.

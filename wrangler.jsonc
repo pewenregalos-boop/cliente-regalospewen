@@ -9,8 +9,10 @@
     {
       "binding": "DB",
       "database_name": "regalos-pewen",
-      // Identificador local: sustituir antes de cualquier despliegue autorizado.
-      "database_id": "00000000-0000-4000-8000-000000000001",
+      // database_id: base D1 de producción (sitio publicado y comandos con --remote).
+      "database_id": "3d3d3d1d-d0ff-4c4e-8b3a-708104f24ac7",
+      // preview_database_id: nombre de la base local; no cambia aunque cambie la de producción.
+      "preview_database_id": "regalos-pewen-local",
       "remote": false
     }
   ],
