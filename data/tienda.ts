@@ -10,6 +10,8 @@ export const tienda = {
 };
 
 export type Tienda = typeof tienda;
+/** Crédito de quien hizo el sitio. */
+export const credito = { texto: "Made by DannoTech", url: "https://dannotech.cl" };
 export type Seccion = readonly [id: string, texto: string];
 export type Horario = readonly [dia: string, hora: string];
 export interface Categoria {

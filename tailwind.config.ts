@@ -9,6 +9,7 @@ const marca = {
   rubor: "#ffd6ef",
   fucsia: "#bd0074",
   apagado: "#efecee",
+  papel: "#fef6f0", // fondo de la lámina de logos
   borde: "#ddc8d6",
   control: "#866d7d",
   texto: "#30242c",
@@ -30,8 +31,9 @@ export default {
         serif: ["Georgia", '"Times New Roman"', "serif"],
         menu: ['"Segoe UI"', "system-ui", "sans-serif"],
         relato: ["var(--font-relato)", "system-ui", "sans-serif"],
+        marca: ["var(--font-marca)", "cursive"], // logotipo
       },
-      spacing: { header: "68px", indice: "14rem" },
+      spacing: { header: "68px", indice: "16rem" },
       width: {
         contenido: "min(1160px, calc(100% - 2.5rem))",
         panel: "min(44rem, calc(100% - 2rem))",
@@ -53,6 +55,7 @@ export default {
         rosado: `linear-gradient(135deg, ${marca.fuerte}, ${marca.rosa})`,
         intenso: `linear-gradient(135deg, ${marca.acento}, ${marca.fucsia})`,
         brillo: `linear-gradient(170deg, ${marca.fondo} 35%, ${marca.rubor})`,
+        lateral: `linear-gradient(180deg, ${marca.rubor}, ${marca.rosa})`, // menú
         marco: `linear-gradient(160deg, ${marca.rosa}, ${marca.rubor} 55%, ${marca.rosa})`,
         portada: `radial-gradient(ellipse at 82% 55%, ${marca.superficie}, ${marca.fondo} 63%)`,
         trama: `repeating-radial-gradient(ellipse at 50% 130%, transparent 0 16px, ${marca.trama} 17px 18px, transparent 19px 32px)`,

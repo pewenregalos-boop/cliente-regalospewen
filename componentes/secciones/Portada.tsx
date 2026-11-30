@@ -13,7 +13,7 @@ export default function Portada({ whatsapp, fotos, noticia, producto }: {
 }) {
   return (
     <section id="portada" className="border-b border-marca-borde bg-portada escritorio:content-center escritorio:self-stretch">
-      <div className={`${contenedor} grid grid-cols-1 items-center gap-6 py-[2.6rem] motion-safe:animate-aparecer tablet:grid-cols-[1fr_.9fr] tablet:gap-[clamp(1.5rem,4vw,4rem)] tablet:py-[clamp(3rem,6vw,6rem)] [&_h1_em]:text-marca-acento tablet:[&_h1_em]:block`}>
+      <div className={`${contenedor} grid grid-cols-1 items-center gap-6 py-[2.6rem] motion-safe:animate-aparecer tablet:grid-cols-[.82fr_1fr] tablet:gap-[clamp(1.5rem,4vw,4rem)] tablet:py-[clamp(3rem,6vw,6rem)] [&_h1_em]:text-marca-acento tablet:[&_h1_em]:block`}>
         <div className="min-w-0">
           <TituloSeccion icono={Store} rotulo="Microempresa Familiar" nivel="h1">Regalos <em>Pewen</em></TituloSeccion>
           <p className="mb-3 font-serif text-[1.4rem] italic leading-[1.35] text-marca-acento">Calidad en cada detalle, compromiso en cada entrega</p>

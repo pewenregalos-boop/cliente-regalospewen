@@ -1,4 +1,5 @@
 import { Newspaper } from "lucide-react";
+import Divisor from "../../base/Divisor";
 import MarcoSeccion from "../../base/MarcoSeccion";
 import TituloSeccion from "../../base/TituloSeccion";
 import TarjetaNovedad from "./TarjetaNovedad";
@@ -12,6 +13,7 @@ export default function Novedades({ elementos }: { elementos: NoticiaInicio[] })
   return (
     <MarcoSeccion id="novedades" franja>
       <TituloSeccion icono={Newspaper} rotulo="Desde el taller">Novedades</TituloSeccion>
+      <Divisor icono={Newspaper} className="mb-6 max-w-5xl" />
       {ultima ? (
         <div className="grid max-w-5xl gap-6">
           <TarjetaNovedad novedad={ultima} destacada />
@@ -22,6 +24,7 @@ export default function Novedades({ elementos }: { elementos: NoticiaInicio[] })
           )}
         </div>
       ) : <p className={texto}>Pronto compartiremos nuevas ideas del taller. ¡Gracias por pasar!</p>}
+      <Divisor className="mt-7 max-w-5xl" />
     </MarcoSeccion>
   );
 }

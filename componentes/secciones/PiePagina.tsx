@@ -1,3 +1,4 @@
+import Credito from "../base/Credito";
 import EnlaceExterno from "../base/EnlaceExterno";
 import { contenedor, enlace } from "../base/estilos";
 
@@ -12,6 +13,7 @@ export default function PiePagina({ tienda }: { tienda: Tienda }) {
           <EnlaceExterno className={enlace} href={tienda.instagram}>Regalos Pewen ↗</EnlaceExterno>
           <EnlaceExterno className={enlace} href={tienda.impresiones}>Impresiones Pewen ↗</EnlaceExterno>
         </div>
+        <Credito className="escritorio:hidden" />
       </div>
     </footer>
   );

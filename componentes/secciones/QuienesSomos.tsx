@@ -1,6 +1,7 @@
 import { HeartHandshake } from "lucide-react";
 import EnlaceExterno from "../base/EnlaceExterno";
 import Icono from "../base/Icono";
+import Divisor from "../base/Divisor";
 import MarcoSeccion from "../base/MarcoSeccion";
 import TituloSeccion from "../base/TituloSeccion";
 import Carrusel from "../base/Carrusel/Carrusel";
@@ -23,7 +24,8 @@ export default function QuienesSomos({ instagram, impresiones, relatos }: {
           <figcaption className={`${laminaPie} mt-[.65rem]`}><span>Regalos Pewen</span><span className={puntos} aria-hidden="true" /><span>Tomé · Biobío</span></figcaption>
         </figure>
       </div>
-      <div className="mt-[clamp(2rem,4vw,3.5rem)] border-t border-marca-borde pt-[clamp(1.5rem,3vw,2.5rem)]">
+      <Divisor icono={HeartHandshake} className="my-[clamp(1.5rem,3vw,2.5rem)]" />
+      <div>
         <Carrusel nombre="Nuestra historia" forma="relato" className="relative overflow-hidden rounded-tarjeta border border-marca-fuerte bg-marca-rubor shadow-lamina" diapositivas={relatos.map((relato, i) => ({
           id: `${i}`,
           contenido: <TarjetaRelato relato={relato} />,
@@ -37,6 +39,7 @@ export default function QuienesSomos({ instagram, impresiones, relatos }: {
           </div>
         </aside>
       </div>
+      <Divisor className="mt-8" />
     </MarcoSeccion>
   );
 }
