@@ -33,12 +33,16 @@ Los estilos usan Tailwind 3. Colores, medidas, tipografías y animaciones se def
 [componentes/base/estilos.ts](./componentes/base/estilos.ts). `app/estilo.css` solo contiene
 las directivas de Tailwind.
 
-[Carrusel](./componentes/base/Carrusel/Carrusel.tsx) se pausa con el mouse encima o el foco
-de teclado y no avanza si se pide movimiento reducido. En portada usa puntos y avanza cada
-5 segundos. En «Quiénes somos» usa `variante="tiempo"`: tarjetas con la imagen difuminada,
-flechas dentro y una barra segmentada que marca los 8 segundos de cada párrafo (duración en
-`animation.llenar` de la configuración). Las fotos de portada y esas tarjetas están en `fotosPortada` y `relatos` de
-[data/tienda.ts](./data/tienda.ts); por ahora usan `public/ejemplo-foto.svg`.
+[Carrusel](./componentes/base/Carrusel/Carrusel.tsx) muestra las flechas dentro y una barra
+segmentada que marca el tiempo. Se pausa y crece levemente con el mouse encima, con foco de
+teclado o manteniendo el dedo apretado. Si se pide movimiento reducido, no avanza ni crece.
+La portada usa `forma="imagen"` (5 segundos) y «Quiénes somos» `forma="relato"` (8 segundos,
+imagen difuminada hacia el párrafo). Las duraciones y el crecimiento están en `animation` y
+`scale.pausa` de la configuración. Las fotos están en `fotosPortada` y `relatos` de
+[data/tienda.ts](./data/tienda.ts) y las versiones web en `public/fotos/` (WebP, lado mayor
+de 1200 px); los originales siguen en `public/image/Fotos/`. Cada diapositiva de la portada
+elige un diseño (`mosaico`, `album` o `columnas`) en
+[ComposicionFotos](./componentes/secciones/ComposicionFotos.tsx).
 
 ### Desarrollo y verificación
 

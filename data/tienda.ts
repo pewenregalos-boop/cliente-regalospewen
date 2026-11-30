@@ -46,6 +46,12 @@ export const productos = [] as const;
 export function cotizarCategoria(nombre: string) {
   return `${tienda.whatsapp}?text=${encodeURIComponent(`Hola, quiero cotizar productos de la categoría: ${nombre}`)}`;
 }
+/** Abre WhatsApp con el mensaje ya escrito sobre el producto que se está viendo. */
+export function consultarProducto({ titulo, precio, agotado }: { titulo: string; precio: string; agotado: boolean }) {
+  const producto = `«${titulo}» (${precio})`;
+  const mensaje = agotado ? `Hola, ¿cuándo vuelve a estar disponible ${producto}?` : `Hola, quiero consultar por ${producto}.`;
+  return `${tienda.whatsapp}?text=${encodeURIComponent(mensaje)}`;
+}
 export const horarios: Horario[] = [
   ["Lunes a viernes", "08:00 – 23:00"], ["Sábado y domingo", "10:00 – 21:00"],
 ];
@@ -53,9 +59,12 @@ export const horarios: Horario[] = [
 export interface Foto {
   src: string;
   alt: string;
+  completa?: boolean; // se muestra entera, sin recortar
 }
 export interface Relato {
   texto: string;
+  destacados: string[]; // frases del texto que se resaltan
+  icono: "arbol" | "regalo" | "detalle" | "comunidad";
   foto: Foto;
 }
 export interface Entrega {
@@ -64,16 +73,36 @@ export interface Entrega {
   puntos?: { nombre: string; mapa: string }[];
 }
 
-// Fotos pendientes: reemplazar src y alt cuando el cliente las envíe.
-const fotoPendiente: Foto = { src: "/ejemplo-foto.svg", alt: "Foto de ejemplo pendiente de reemplazo" };
+export interface LaminaFotos {
+  diseno: "mosaico" | "album" | "columnas";
+  fotos: Foto[];
+}
 
-export const fotosPortada: Foto[] = [fotoPendiente, fotoPendiente, fotoPendiente];
+const foto = (nombre: string, alt: string): Foto => ({ src: `/fotos/${nombre}.webp`, alt });
+
+// Mosaico: la primera foto va en el espacio vertical. Álbum y columnas respetan el orden.
+export const fotosPortada: LaminaFotos[] = [
+  { diseno: "mosaico", fotos: [
+    foto("libreta-comunicaciones", "Libreta de comunicaciones personalizada con dos conejos y un arcoíris"),
+    foto("bolsas", "Bolsas de género sublimadas con un mensaje de agradecimiento"),
+    foto("tarjetas-empresa", "Tarjetas de presentación impresas para una institución"),
+  ] },
+  { diseno: "album", fotos: [
+    foto("calendario", "Calendario de escritorio personalizado"),
+    foto("llaveros", "Llaveros de recuerdo para disertaciones"),
+    foto("libretas-docentes", "Cuatro libretas con ilustraciones personalizadas"),
+  ] },
+  { diseno: "columnas", fotos: [
+    foto("boligrafos", "Bolígrafos personalizados"),
+    foto("lanyards", "Lanyards celestes con nombres impresos"),
+  ] },
+];
 
 export const relatos: Relato[] = [
-  { foto: fotoPendiente, texto: "Somos parte de Universo Pewen, un proyecto que reúne nuestros tres emprendimientos familiares: Regalos Pewen, enfocado en la creación de productos y regalos personalizados; Impresiones Pewen, dedicado a la papelería y los servicios de impresión; y Püran Pewen, orientado al entretenimiento y la diversión familiar." },
-  { foto: fotoPendiente, texto: "En Regalos Pewen trabajamos para ofrecer soluciones personalizadas tanto a particulares como a empresas, adaptándonos a sus ideas, necesidades y proyectos." },
-  { foto: fotoPendiente, texto: "Creemos que cada cliente y cada proyecto merecen una atención especial. Por eso, ponemos dedicación en cada detalle, buscando entregar productos de calidad, un servicio responsable junto a una atención cercana y personalizada." },
-  { foto: fotoPendiente, texto: "Más que ofrecer productos, queremos construir relaciones de confianza, crecer junto a nuestra comunidad y ser parte de esos momentos y proyectos que son importantes para nuestros clientes." },
+  { icono: "arbol", destacados: ["Universo Pewen", "Regalos Pewen", "Impresiones Pewen", "Püran Pewen"], foto: { ...foto("universo-pewen", "Logos de Regalos Pewen, Impresiones Pewen y Püran Pewen"), completa: true }, texto: "Somos parte de Universo Pewen, un proyecto que reúne nuestros tres emprendimientos familiares: Regalos Pewen, enfocado en la creación de productos y regalos personalizados; Impresiones Pewen, dedicado a la papelería y los servicios de impresión; y Püran Pewen, orientado al entretenimiento y la diversión familiar." },
+  { icono: "regalo", destacados: ["soluciones personalizadas", "particulares como a empresas"], foto: foto("stand-dia-del-papa", "Puesto con tazas, cojines y cuadros para el Día del Papá"), texto: "En Regalos Pewen trabajamos para ofrecer soluciones personalizadas tanto a particulares como a empresas, adaptándonos a sus ideas, necesidades y proyectos." },
+  { icono: "detalle", destacados: ["atención especial", "dedicación en cada detalle", "cercana y personalizada"], foto: foto("stand-pascua", "Canasto de Pascua con conejos y huevos de chocolate"), texto: "Creemos que cada cliente y cada proyecto merecen una atención especial. Por eso, ponemos dedicación en cada detalle, buscando entregar productos de calidad, un servicio responsable junto a una atención cercana y personalizada." },
+  { icono: "comunidad", destacados: ["relaciones de confianza", "junto a nuestra comunidad"], foto: foto("stand-feria-del-libro", "Puesto con libretas, calendarios y llaveros en una feria"), texto: "Más que ofrecer productos, queremos construir relaciones de confianza, crecer junto a nuestra comunidad y ser parte de esos momentos y proyectos que son importantes para nuestros clientes." },
 ];
 
 export const entregas: Entrega[] = [

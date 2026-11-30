@@ -4,10 +4,10 @@ const base = `inline-flex cursor-pointer items-center justify-center gap-4 round
 
 const variantes = {
   principal:
-    "border-transparent bg-marca-fuerte text-marca-texto hover:bg-marca-acento-hover hover:text-marca-fondo",
+    "border-transparent bg-rosado text-marca-texto hover:bg-intenso hover:text-marca-fondo",
   secundario: "border-marca-acento text-marca-texto hover:text-marca-acento-hover",
   whatsapp:
-    "border-transparent bg-marca-fuerte text-marca-texto hover:bg-marca-acento-hover hover:text-marca-fondo escritorio:border-marca-suave escritorio:bg-marca-superficie escritorio:hover:border-marca-acento escritorio:hover:bg-marca-borde escritorio:hover:text-marca-acento-hover",
+    "border-transparent bg-rosado text-marca-texto hover:bg-intenso hover:text-marca-fondo escritorio:border-marca-suave escritorio:bg-marca-superficie escritorio:bg-none escritorio:hover:bg-none escritorio:hover:border-marca-acento escritorio:hover:bg-marca-borde escritorio:hover:text-marca-acento-hover",
 };
 
 export function clasesBoton(variante: keyof typeof variantes, adicionales = ""): string {

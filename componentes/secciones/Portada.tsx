@@ -4,11 +4,12 @@ import Icono from "../base/Icono";
 import TituloSeccion from "../base/TituloSeccion";
 import Carrusel from "../base/Carrusel/Carrusel";
 import { clasesBoton } from "../base/Boton/estilos";
-import { contenedor, enlaceIcono, lamina, texto } from "../base/estilos";
-import type { Foto } from "../../data/tienda";
+import { contenedor, enlaceIcono, texto } from "../base/estilos";
+import ComposicionFotos from "./ComposicionFotos";
+import type { LaminaFotos } from "../../data/tienda";
 
 export default function Portada({ whatsapp, fotos, noticia, producto }: {
-  whatsapp: string; fotos: Foto[]; noticia?: string; producto?: string;
+  whatsapp: string; fotos: LaminaFotos[]; noticia?: string; producto?: string;
 }) {
   return (
     <section id="portada" className="border-b border-marca-borde bg-portada escritorio:content-center escritorio:self-stretch">
@@ -26,12 +27,10 @@ export default function Portada({ whatsapp, fotos, noticia, producto }: {
             {producto && <a className={enlaceIcono} href="#catalogo">En el catálogo: {producto}</a>}
           </div>}
         </div>
-        <div className={`${lamina} p-[1.2rem]`}>
-          <Carrusel nombre="Fotos de Regalos Pewen" diapositivas={fotos.map((foto, i) => ({
-            id: `${i}`,
-            contenido: <img src={foto.src} alt={foto.alt} width="800" height="600" className="aspect-[4/3] w-full rounded-lg object-cover" />,
-          }))} />
-        </div>
+        <Carrusel nombre="Fotos de Regalos Pewen" className="relative isolate overflow-hidden rounded-tarjeta border border-marca-fuerte bg-marco p-[1.2rem] shadow-lamina" diapositivas={fotos.map((lamina, i) => ({
+          id: `${i}`,
+          contenido: <ComposicionFotos lamina={lamina} />,
+        }))} />
       </div>
     </section>
   );

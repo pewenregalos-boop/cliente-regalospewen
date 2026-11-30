@@ -1,45 +1,53 @@
 "use client";
-import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { foco } from "../estilos";
 import { useCarousel } from "./useCarousel";
+import { usePausa } from "./usePausa";
 import BarraTiempo from "./BarraTiempo";
-
-const consulta = "(prefers-reduced-motion: reduce)";
-function suscribir(avisar: () => void) {
-  const medio = window.matchMedia(consulta);
-  medio.addEventListener("change", avisar);
-  return () => medio.removeEventListener("change", avisar);
-}
 
 export interface Diapositiva {
   id: string;
   contenido: ReactNode;
 }
 
-const control = `grid h-11 w-11 cursor-pointer place-items-center rounded-full border border-marca-borde bg-marca-fondo text-marca-acento hover:border-marca-acento ${foco}`;
+const control = `pointer-events-auto grid h-11 w-11 flex-none cursor-pointer place-items-center rounded-full border border-marca-borde bg-marca-fondo text-marca-acento hover:border-marca-acento ${foco}`;
 
-/**
- * "puntos": controles bajo el contenido; avanza según `intervalo`.
- * "tiempo": tarjeta con flechas dentro y barra segmentada; la duración la fija `animate-llenar`.
- */
-export default function Carrusel({ nombre, diapositivas, intervalo = 5000, variante = "puntos" }: {
-  nombre: string; diapositivas: Diapositiva[]; intervalo?: number; variante?: "puntos" | "tiempo";
+/** "imagen": 5 s y controles debajo de las fotos. "relato": 8 s, controles encima y, en celular, flechas sobre la imagen. */
+const formas = {
+  imagen: { animacion: "animate-llenar-corto", flechas: "", abajo: true },
+  relato: { animacion: "animate-llenar", flechas: "aspect-[4/3] tablet:bottom-0 tablet:aspect-auto", abajo: false },
+};
+
+export default function Carrusel({ nombre, diapositivas, forma = "imagen", className = "" }: {
+  nombre: string; diapositivas: Diapositiva[]; forma?: keyof typeof formas; className?: string;
 }) {
   const { activeIndex, previous, next, select, onKeyDown, swipeHandlers } = useCarousel(diapositivas.length);
-  const [encima, setEncima] = useState(false);
-  const [enfocado, setEnfocado] = useState(false);
-  const reducido = useSyncExternalStore(suscribir, () => window.matchMedia(consulta).matches, () => false);
-  const pausado = encima || enfocado;
+  const { pausado, reducido, pausaHandlers } = usePausa();
   const unica = diapositivas.length < 2;
-  const detenido = pausado || reducido || unica;
-  const conTiempo = variante === "tiempo";
-
-  useEffect(() => {
-    if (detenido || conTiempo) return;
-    const espera = window.setTimeout(next, intervalo);
-    return () => window.clearTimeout(espera);
-  }, [activeIndex, conTiempo, detenido, intervalo, next]);
+  const { abajo } = formas[forma];
+  const anterior = (
+    <button type="button" className={control} aria-label="Anterior" onClick={previous}>
+      <ChevronLeft size={20} aria-hidden="true" />
+    </button>
+  );
+  const siguiente = (
+    <button type="button" className={control} aria-label="Siguiente" onClick={next}>
+      <ChevronRight size={20} aria-hidden="true" />
+    </button>
+  );
+  const barra = (posicion?: string) => (
+    <BarraTiempo
+      posicion={posicion}
+      ids={diapositivas.map((d) => d.id)}
+      activo={activeIndex}
+      animacion={formas[forma].animacion}
+      pausado={pausado}
+      sinMovimiento={reducido || unica}
+      alElegir={select}
+      alTerminar={next}
+    />
+  );
 
   return (
     <div
@@ -48,67 +56,40 @@ export default function Carrusel({ nombre, diapositivas, intervalo = 5000, varia
       aria-label={nombre}
       tabIndex={0}
       onKeyDown={onKeyDown}
-      onPointerEnter={(e) => { if (e.pointerType === "mouse") setEncima(true); }}
-      onPointerLeave={() => setEncima(false)}
-      onFocus={(e) => setEnfocado(e.target.matches(":focus-visible"))}
-      onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setEnfocado(false); }}
-      className={`min-w-0 ${conTiempo ? "relative overflow-hidden rounded-tarjeta border border-marca-borde bg-marca-superficie" : "rounded-xl"} ${foco}`}
+      {...pausaHandlers}
+      className={`min-w-0 transition-transform duration-300 ease-out [-webkit-touch-callout:none] motion-reduce:transition-none [@media(pointer:coarse)]:select-none ${pausado && !reducido ? "scale-pausa" : ""} ${foco} ${className}`}
     >
-      <div {...swipeHandlers} className="grid touch-pan-y" aria-live={detenido ? "polite" : "off"}>
-        {diapositivas.map((d, i) => (
-          <div
-            key={d.id}
-            role="group"
-            aria-roledescription="diapositiva"
-            aria-label={`${i + 1} de ${diapositivas.length}`}
-            inert={i !== activeIndex}
-            className={`col-start-1 row-start-1 min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${i === activeIndex ? "opacity-100" : "opacity-0"}`}
-          >
-            {d.contenido}
-          </div>
-        ))}
-      </div>
-      {conTiempo ? (
-        <>
-          <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-[4/3] items-center justify-between px-3 tablet:bottom-0 tablet:aspect-auto">
-            <button type="button" className={`${control} pointer-events-auto`} aria-label="Anterior" onClick={previous}>
-              <ChevronLeft size={20} aria-hidden="true" />
-            </button>
-            <button type="button" className={`${control} pointer-events-auto`} aria-label="Siguiente" onClick={next}>
-              <ChevronRight size={20} aria-hidden="true" />
-            </button>
-          </div>
-          <BarraTiempo
-            ids={diapositivas.map((d) => d.id)}
-            activo={activeIndex}
-            pausado={pausado}
-            sinMovimiento={reducido || unica}
-            alElegir={select}
-            alTerminar={next}
-          />
-        </>
-      ) : (
-        <div className="mt-3 flex items-center justify-center gap-2">
-          <button type="button" className={control} aria-label="Anterior" onClick={previous}>
-            <ChevronLeft size={20} aria-hidden="true" />
-          </button>
+      <div className="relative">
+        <div {...swipeHandlers} className="grid touch-pan-y" aria-live={pausado || reducido ? "polite" : "off"}>
           {diapositivas.map((d, i) => (
-            <button
+            <div
               key={d.id}
-              type="button"
-              aria-label={`Ir a la diapositiva ${i + 1}`}
-              aria-current={i === activeIndex || undefined}
-              onClick={() => select(i)}
-              className={`grid h-8 w-6 cursor-pointer place-items-center rounded ${foco}`}
+              role="group"
+              aria-roledescription="diapositiva"
+              aria-label={`${i + 1} de ${diapositivas.length}`}
+              inert={i !== activeIndex}
+              className={`col-start-1 row-start-1 min-w-0 transition-opacity duration-500 motion-reduce:transition-none ${i === activeIndex ? "opacity-100" : "opacity-0"}`}
             >
-              <span className={`h-2.5 w-2.5 rounded-full ${i === activeIndex ? "bg-marca-acento" : "bg-marca-borde"}`} />
-            </button>
+              {d.contenido}
+            </div>
           ))}
-          <button type="button" className={control} aria-label="Siguiente" onClick={next}>
-            <ChevronRight size={20} aria-hidden="true" />
-          </button>
         </div>
-      )}
+        {abajo ? (
+          <div className="mt-3 flex items-center gap-3">
+            {anterior}
+            <div className="min-w-0 flex-1">{barra("flex gap-1.5")}</div>
+            {siguiente}
+          </div>
+        ) : (
+          <>
+            <div className={`pointer-events-none absolute inset-x-0 top-0 flex items-center justify-between px-3 ${formas[forma].flechas}`}>
+              {anterior}
+              {siguiente}
+            </div>
+            {barra()}
+          </>
+        )}
+      </div>
     </div>
   );
 }

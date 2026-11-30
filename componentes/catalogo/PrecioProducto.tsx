@@ -2,6 +2,8 @@ import type { ProductoCatalogo } from "../../modules/catalogo/schema";
 
 const pesos = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP" });
 
-export default function PrecioProducto({ precio, estado }: Pick<ProductoCatalogo, "precio" | "estado">) {
-  return <p className="text-marca-suave">{precio === null ? "Precio a cotizar" : pesos.format(precio)}{estado === "agotado" && " · Agotado"}</p>;
+export const formatearPrecio = (precio: ProductoCatalogo["precio"]) => precio === null ? "A cotizar" : pesos.format(precio);
+
+export default function PrecioProducto({ precio, className = "" }: { precio: ProductoCatalogo["precio"]; className?: string }) {
+  return <p className={className}>{precio === null ? "Precio a cotizar" : pesos.format(precio)}</p>;
 }

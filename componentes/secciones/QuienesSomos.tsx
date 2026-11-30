@@ -24,7 +24,7 @@ export default function QuienesSomos({ instagram, impresiones, relatos }: {
         </figure>
       </div>
       <div className="mt-[clamp(2rem,4vw,3.5rem)] border-t border-marca-borde pt-[clamp(1.5rem,3vw,2.5rem)]">
-        <Carrusel nombre="Nuestra historia" variante="tiempo" diapositivas={relatos.map((relato, i) => ({
+        <Carrusel nombre="Nuestra historia" forma="relato" className="relative overflow-hidden rounded-tarjeta border border-marca-fuerte bg-marca-rubor shadow-lamina" diapositivas={relatos.map((relato, i) => ({
           id: `${i}`,
           contenido: <TarjetaRelato relato={relato} />,
         }))} />

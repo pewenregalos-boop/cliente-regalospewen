@@ -6,6 +6,9 @@ const marca = {
   fuerte: "#FF85CE",
   fondo: "#ffffff",
   superficie: "#fff7fc",
+  rubor: "#ffd6ef",
+  fucsia: "#bd0074",
+  apagado: "#efecee",
   borde: "#ddc8d6",
   control: "#866d7d",
   texto: "#30242c",
@@ -26,6 +29,7 @@ export default {
         sans: ["system-ui", "sans-serif"],
         serif: ["Georgia", '"Times New Roman"', "serif"],
         menu: ['"Segoe UI"', "system-ui", "sans-serif"],
+        relato: ["var(--font-relato)", "system-ui", "sans-serif"],
       },
       spacing: { header: "68px", indice: "14rem" },
       width: {
@@ -34,6 +38,11 @@ export default {
         logo: "clamp(128px, 11.5vw, 160px)",
       },
       borderRadius: { tarjeta: "1.75rem" },
+      // Crecimiento del carrusel mientras está en pausa.
+      scale: { pausa: "1.02" },
+      // Realce de las fotos de portada y relatos.
+      contrast: { foto: "1.1" },
+      saturate: { foto: "1.15" },
       boxShadow: {
         lamina: `0 18px 48px ${marca.sombra}`,
         activo: `0 2px 6px ${marca.sombra}`,
@@ -41,6 +50,10 @@ export default {
       },
       dropShadow: { sello: `0 10px 15px ${marca.sombra}` },
       backgroundImage: {
+        rosado: `linear-gradient(135deg, ${marca.fuerte}, ${marca.rosa})`,
+        intenso: `linear-gradient(135deg, ${marca.acento}, ${marca.fucsia})`,
+        brillo: `linear-gradient(170deg, ${marca.fondo} 35%, ${marca.rubor})`,
+        marco: `linear-gradient(160deg, ${marca.rosa}, ${marca.rubor} 55%, ${marca.rosa})`,
         portada: `radial-gradient(ellipse at 82% 55%, ${marca.superficie}, ${marca.fondo} 63%)`,
         trama: `repeating-radial-gradient(ellipse at 50% 130%, transparent 0 16px, ${marca.trama} 17px 18px, transparent 19px 32px)`,
         puntos: `radial-gradient(circle, ${marca.acento} 2px, transparent 2.5px)`,
@@ -53,8 +66,9 @@ export default {
       animation: {
         aparecer: "aparecer .32s cubic-bezier(.2,.7,.3,1)",
         retrato: "retrato .55s ease-out",
-        // Duración de cada diapositiva en el carrusel con barra de tiempo.
+        // Duración de cada diapositiva: párrafos y fotos.
         llenar: "llenar 8s linear forwards",
+        "llenar-corto": "llenar 5s linear forwards",
       },
     },
   },

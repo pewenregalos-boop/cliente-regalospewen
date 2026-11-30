@@ -1,8 +1,11 @@
 import "./estilo.css";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
+import { Nunito } from "next/font/google";
 import { headers } from "next/headers";
 import { tienda } from "../data/tienda";
+
+const fuenteRelato = Nunito({ subsets: ["latin"], variable: "--font-relato", display: "swap" });
 
 export async function generateMetadata(): Promise<Metadata> {
   const host = (await headers()).get("host");
@@ -18,7 +21,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default function Layout({ children }: { children: ReactNode }) {
   return (
-    <html lang="es-CL" className="scroll-pt-header escritorio:scroll-pt-0">
+    <html lang="es-CL" className={`${fuenteRelato.variable} scroll-pt-header escritorio:scroll-pt-0`}>
       <body className="flex-col bg-marca-fondo font-sans leading-[1.65] text-marca-texto [color-scheme:light] escritorio:flex escritorio:min-h-dvh">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
           "@context": "https://schema.org", "@type": "GiftShop", name: tienda.nombre, telephone: tienda.telefono, email: tienda.correo,
